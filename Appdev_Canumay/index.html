@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FocusFlow • Productivity Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand-panel">
+        <div class="brand-mark">F</div>
+        <div>
+          <p class="brand-title">FocusFlow</p>
+          <p class="brand-subtitle">Premium task command center</p>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <button class="nav-item active" data-section="today">Today</button>
+        <button class="nav-item" data-section="upcoming">Upcoming</button>
+        <button class="nav-item" data-section="completed">Completed</button>
+      </nav>
+      <div class="sidebar-panel">
+        <p class="panel-label">Quick stats</p>
+        <div class="stat-card soft-card">
+          <span>Completion</span>
+          <strong id="stat-completion">0%</strong>
+        </div>
+        <div class="stat-row">
+          <div class="stat-card soft-card">
+            <span>Tasks</span>
+            <strong id="stat-total">0</strong>
+          </div>
+          <div class="stat-card soft-card">
+            <span>Focus Streak</span>
+            <strong id="stat-streak">0d</strong>
+          </div>
+        </div>
+      </div>
+      <div class="sidebar-panel bottom-panel">
+        <button id="themeToggle" class="toggle-button">Toggle Dark Mode</button>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <header class="top-bar soft-card">
+        <div>
+          <p class="eyebrow">Your productivity board</p>
+          <h1>Organize your day with clarity.</h1>
+        </div>
+        <div class="utility-row">
+          <div class="search-box soft-card">
+            <input id="searchInput" type="search" placeholder="Search tasks..." autocomplete="off" />
+          </div>
+          <div class="summary-badge">
+            <span>Keyboard</span>
+            <strong>Ctrl + N</strong>
+          </div>
+        </div>
+      </header>
+
+      <section class="hero-grid">
+        <article class="overview-card soft-card">
+          <div class="overview-header">
+            <div>
+              <p class="eyebrow">Progress overview</p>
+              <h2>Today's momentum</h2>
+            </div>
+            <span class="pill">Live</span>
+          </div>
+          <div class="progress-section">
+            <div class="progress-track">
+              <div id="progressbar" class="progress-fill"></div>
+            </div>
+            <div class="progress-metrics">
+              <div>
+                <span>Done</span>
+                <strong id="metric-done">0</strong>
+              </div>
+              <div>
+                <span>Upcoming</span>
+                <strong id="metric-upcoming">0</strong>
+              </div>
+              <div>
+                <span>Completed</span>
+                <strong id="metric-completed">0</strong>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="insight-card soft-card">
+          <div class="overview-header">
+            <div>
+              <p class="eyebrow">Productivity insight</p>
+              <h2>Focus time boost</h2>
+            </div>
+          </div>
+          <p class="insight-copy">Use category labels and priority tiers to keep your tasks aligned with what matters most this week.</p>
+          <div class="stat-grid">
+            <div class="stat-chip">
+              <span>High priority</span>
+              <strong id="metric-priority-high">0</strong>
+            </div>
+            <div class="stat-chip">
+              <span>Medium</span>
+              <strong id="metric-priority-medium">0</strong>
+            </div>
+            <div class="stat-chip">
+              <span>Low</span>
+              <strong id="metric-priority-low">0</strong>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="task-controls soft-card">
+        <div>
+          <p class="eyebrow">Task composer</p>
+          <h2>Add a new focus item</h2>
+        </div>
+        <form id="taskForm" class="task-form">
+          <input id="taskTitle" type="text" placeholder="Task title" required />
+          <input id="taskDue" type="date" />
+          <select id="taskCategory">
+            <option value="Planning">Planning</option>
+            <option value="Creative">Creative</option>
+            <option value="Admin">Admin</option>
+            <option value="Wellness">Wellness</option>
+          </select>
+          <select id="taskPriority">
+            <option value="High">High priority</option>
+            <option value="Medium">Medium priority</option>
+            <option value="Low">Low priority</option>
+          </select>
+          <textarea id="taskNotes" rows="2" placeholder="Notes or context (optional)"></textarea>
+          <button type="submit" class="primary-button">Add task</button>
+        </form>
+      </section>
+
+      <section class="task-columns">
+        <article class="task-column soft-card" id="todayColumn">
+          <div class="column-header">
+            <h3>Today's Tasks</h3>
+            <span id="todayCount">0</span>
+          </div>
+          <div id="todayList" class="task-list" aria-live="polite"></div>
+        </article>
+
+        <article class="task-column soft-card" id="upcomingColumn">
+          <div class="column-header">
+            <h3>Upcoming Tasks</h3>
+            <span id="upcomingCount">0</span>
+          </div>
+          <div id="upcomingList" class="task-list" aria-live="polite"></div>
+        </article>
+
+        <article class="task-column soft-card" id="completedColumn">
+          <div class="column-header">
+            <h3>Completed Tasks</h3>
+            <span id="completedCount">0</span>
+          </div>
+          <div id="completedList" class="task-list" aria-live="polite"></div>
+        </article>
+      </section>
+
+      <div id="emptyState" class="empty-state soft-card hidden">
+        <div class="empty-icon">✨</div>
+        <h2>Nothing on the radar yet</h2>
+        <p>Start by adding your first task. Your progress and focus board will populate instantly.</p>
+      </div>
+    </main>
+  </div>
+
+  <div id="modalBackdrop" class="modal-backdrop hidden">
+    <div class="modal-card soft-card">
+      <h2>Edit task</h2>
+      <form id="editForm" class="task-form">
+        <input id="editTitle" type="text" placeholder="Task title" required />
+        <input id="editDue" type="date" />
+        <select id="editCategory">
+          <option value="Planning">Planning</option>
+          <option value="Creative">Creative</option>
+          <option value="Admin">Admin</option>
+          <option value="Wellness">Wellness</option>
+        </select>
+        <select id="editPriority">
+          <option value="High">High priority</option>
+          <option value="Medium">Medium priority</option>
+          <option value="Low">Low priority</option>
+        </select>
+        <textarea id="editNotes" rows="3" placeholder="Notes or context"></textarea>
+        <div class="modal-actions">
+          <button type="button" id="cancelEdit" class="secondary-button">Cancel</button>
+          <button type="submit" class="primary-button">Save changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
